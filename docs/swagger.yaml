@@ -1,0 +1,1551 @@
+basePath: /
+definitions:
+  models.AlterProfileResponse:
+    properties:
+      alter_id:
+        type: string
+      apparent_age:
+        type: integer
+      color:
+        type: string
+      created_at:
+        type: string
+      role:
+        type: string
+      traits: {}
+      triggers:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.AlterResponse:
+    properties:
+      created_at:
+        type: string
+      front_time_seconds:
+        type: integer
+      id:
+        type: string
+      is_active:
+        type: boolean
+      is_host:
+        type: boolean
+      name:
+        type: string
+      notes:
+        type: string
+      system_id:
+        type: string
+      total_sessions:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  models.AlterTagResponse:
+    properties:
+      added_at:
+        type: string
+      alter_id:
+        type: string
+      created_at:
+        type: string
+      note:
+        type: string
+      tag_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.AltersListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.AlterResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/models.Pagination'
+    type: object
+  models.AuditLogListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.AuditLogResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/models.Pagination'
+    type: object
+  models.AuditLogResponse:
+    properties:
+      action:
+        type: string
+      actor_user_id:
+        type: string
+      changed_fields: {}
+      id:
+        type: integer
+      new_data: {}
+      occurred_at:
+        type: string
+      old_data: {}
+      record_pk: {}
+      request_id:
+        type: string
+      table_name:
+        type: string
+    type: object
+  models.BatchImportError:
+    properties:
+      index:
+        example: 0
+        type: integer
+      message:
+        example: foreign key violation
+        type: string
+    type: object
+  models.BatchImportFrontHistoryItem:
+    properties:
+      alter_id:
+        type: string
+      entered_at:
+        type: string
+      exited_at:
+        type: string
+      note:
+        type: string
+      source:
+        type: string
+    type: object
+  models.BatchImportRequest:
+    properties:
+      continue_on_error:
+        example: true
+        type: boolean
+      items:
+        items:
+          $ref: '#/definitions/models.BatchImportFrontHistoryItem'
+        type: array
+    type: object
+  models.BatchImportResponse:
+    properties:
+      errors:
+        items:
+          $ref: '#/definitions/models.BatchImportError'
+        type: array
+      failed:
+        example: 2
+        type: integer
+      inserted:
+        example: 10
+        type: integer
+    type: object
+  models.CreateAlterRequest:
+    properties:
+      is_active:
+        type: boolean
+      is_host:
+        type: boolean
+      name:
+        type: string
+      notes:
+        type: string
+      system_id:
+        type: string
+    type: object
+  models.CreateAlterTagRequest:
+    properties:
+      alter_id:
+        type: string
+      note:
+        type: string
+      tag_id:
+        type: string
+    type: object
+  models.CreateFrontHistoryRequest:
+    properties:
+      alter_id:
+        type: string
+      entered_at:
+        type: string
+      exited_at:
+        type: string
+      note:
+        type: string
+      source:
+        type: string
+    type: object
+  models.CreateSettingRequest:
+    properties:
+      is_sensitive:
+        type: boolean
+      key:
+        example: timezone
+        type: string
+      scope:
+        example: system
+        type: string
+      system_id:
+        type: string
+      value: {}
+    type: object
+  models.CreateSystemRequest:
+    properties:
+      description:
+        type: string
+      display_name:
+        type: string
+      pronouns:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.CreateTagRequest:
+    properties:
+      color:
+        type: string
+      description:
+        type: string
+      is_system_defined:
+        type: boolean
+      name:
+        type: string
+      system_id:
+        type: string
+    type: object
+  models.CreateUserRequest:
+    properties:
+      email:
+        example: demo@example.com
+        type: string
+      password:
+        example: secret123
+        type: string
+      username:
+        example: demo
+        type: string
+    type: object
+  models.ErrorResponse:
+    properties:
+      message:
+        example: not found
+        type: string
+    type: object
+  models.FrontHistoryListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.FrontHistoryResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/models.Pagination'
+    type: object
+  models.FrontHistoryResponse:
+    properties:
+      alter_id:
+        type: string
+      created_at:
+        type: string
+      duration_seconds:
+        type: integer
+      entered_at:
+        type: string
+      exited_at:
+        type: string
+      id:
+        type: string
+      note:
+        type: string
+      source:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.LoginRequest:
+    properties:
+      password:
+        example: secret123
+        type: string
+      username:
+        example: demo
+        type: string
+    type: object
+  models.Pagination:
+    properties:
+      limit:
+        example: 20
+        type: integer
+      offset:
+        example: 0
+        type: integer
+      total:
+        example: 123
+        type: integer
+    type: object
+  models.SettingResponse:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      is_sensitive:
+        type: boolean
+      key:
+        type: string
+      scope:
+        type: string
+      system_id:
+        type: string
+      updated_at:
+        type: string
+      value: {}
+    type: object
+  models.SettingsListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.SettingResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/models.Pagination'
+    type: object
+  models.SystemResponse:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      display_name:
+        type: string
+      id:
+        type: string
+      pronouns:
+        type: string
+      total_alters:
+        type: integer
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.SystemsListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.SystemResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/models.Pagination'
+    type: object
+  models.TagAnalyticsListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.TagAnalyticsRow'
+        type: array
+      pagination:
+        $ref: '#/definitions/models.Pagination'
+    type: object
+  models.TagAnalyticsRow:
+    properties:
+      alters_count:
+        type: integer
+      sessions_count:
+        type: integer
+      tag_id:
+        type: string
+      tag_name:
+        type: string
+      total_front_time_seconds:
+        type: integer
+    type: object
+  models.TagResponse:
+    properties:
+      color:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      is_system_defined:
+        type: boolean
+      name:
+        type: string
+      system_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.TagsListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.TagResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/models.Pagination'
+    type: object
+  models.UpdateAlterRequest:
+    properties:
+      is_active:
+        type: boolean
+      is_host:
+        type: boolean
+      name:
+        type: string
+      notes:
+        type: string
+    type: object
+  models.UpdateFrontHistoryRequest:
+    properties:
+      entered_at:
+        type: string
+      exited_at:
+        type: string
+      note:
+        type: string
+      source:
+        type: string
+    type: object
+  models.UpdateSettingRequest:
+    properties:
+      is_sensitive:
+        type: boolean
+      value: {}
+    type: object
+  models.UpdateSystemRequest:
+    properties:
+      description:
+        type: string
+      display_name:
+        type: string
+      pronouns:
+        type: string
+    type: object
+  models.UpdateTagRequest:
+    properties:
+      color:
+        type: string
+      description:
+        type: string
+      is_system_defined:
+        type: boolean
+      name:
+        type: string
+    type: object
+  models.UpdateUserRequest:
+    properties:
+      email:
+        type: string
+      is_active:
+        type: boolean
+    type: object
+  models.UpsertAlterProfileRequest:
+    properties:
+      apparent_age:
+        type: integer
+      color:
+        type: string
+      role:
+        type: string
+      traits: {}
+      triggers:
+        type: string
+    type: object
+  models.UserResponse:
+    properties:
+      created_at:
+        type: string
+      email:
+        example: demo@example.com
+        type: string
+      id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      is_active:
+        example: true
+        type: boolean
+      last_login:
+        type: string
+      updated_at:
+        type: string
+      username:
+        example: demo
+        type: string
+    type: object
+  models.UsersListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.UserResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/models.Pagination'
+    type: object
+info:
+  contact: {}
+  description: Information system for DID/Plurality tracking (Alters and front sessions).
+  title: Plurality System API
+  version: "1.0"
+paths:
+  /api/v1/alters:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Create alter
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateAlterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.AlterResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create alter
+      tags:
+      - alters
+  /api/v1/alters/{id}:
+    delete:
+      parameters:
+      - description: alter id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Delete alter
+      tags:
+      - alters
+    get:
+      parameters:
+      - description: alter id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.AlterResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get alter
+      tags:
+      - alters
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: alter id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update alter
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateAlterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.AlterResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Update alter
+      tags:
+      - alters
+  /api/v1/alters/{id}/front-history:
+    get:
+      parameters:
+      - description: alter id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.FrontHistoryListResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: List front history by alter
+      tags:
+      - front_history
+  /api/v1/alters/{id}/profile:
+    delete:
+      parameters:
+      - description: alter id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Delete alter profile
+      tags:
+      - alter_profiles
+    get:
+      parameters:
+      - description: alter id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.AlterProfileResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get alter profile
+      tags:
+      - alter_profiles
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: alter id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Upsert profile
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpsertAlterProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.AlterProfileResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Upsert alter profile
+      tags:
+      - alter_profiles
+  /api/v1/alters/{id}/tags:
+    get:
+      parameters:
+      - description: alter id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: List alter tags by alter
+      tags:
+      - alter_tags
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: alter id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Create alter tag
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateAlterTagRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.AlterTagResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create alter tag
+      tags:
+      - alter_tags
+  /api/v1/alters/{id}/tags/{tag_id}:
+    delete:
+      parameters:
+      - description: alter id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: tag id
+        in: path
+        name: tag_id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Delete alter tag
+      tags:
+      - alter_tags
+    get:
+      parameters:
+      - description: alter id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: tag id
+        in: path
+        name: tag_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.AlterTagResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get alter tag
+      tags:
+      - alter_tags
+  /api/v1/audit-log:
+    get:
+      parameters:
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.AuditLogListResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: List audit log
+      tags:
+      - audit_log
+  /api/v1/batch-import/front-history:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Batch import
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.BatchImportRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.BatchImportResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Batch import front history
+      tags:
+      - batch_import
+  /api/v1/front-history:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Create front history
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateFrontHistoryRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.FrontHistoryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create front history session
+      tags:
+      - front_history
+  /api/v1/front-history/{id}:
+    delete:
+      parameters:
+      - description: front_history id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Delete front history
+      tags:
+      - front_history
+    get:
+      parameters:
+      - description: front_history id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.FrontHistoryResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get front history
+      tags:
+      - front_history
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: front_history id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update front history
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateFrontHistoryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.FrontHistoryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Update front history
+      tags:
+      - front_history
+  /api/v1/settings:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Create setting
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateSettingRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.SettingResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create setting
+      tags:
+      - settings
+  /api/v1/settings/{id}:
+    delete:
+      parameters:
+      - description: setting id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Delete setting
+      tags:
+      - settings
+    get:
+      parameters:
+      - description: setting id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SettingResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get setting
+      tags:
+      - settings
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: setting id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update setting
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateSettingRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SettingResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Update setting
+      tags:
+      - settings
+  /api/v1/systems:
+    get:
+      parameters:
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SystemsListResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: List systems
+      tags:
+      - systems
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Create system
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateSystemRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.SystemResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create system
+      tags:
+      - systems
+  /api/v1/systems/{id}:
+    delete:
+      parameters:
+      - description: system id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Delete system
+      tags:
+      - systems
+    get:
+      parameters:
+      - description: system id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SystemResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get system
+      tags:
+      - systems
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: system id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update system
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateSystemRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SystemResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Update system
+      tags:
+      - systems
+  /api/v1/systems/{id}/alters:
+    get:
+      parameters:
+      - description: system id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.AltersListResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: List alters by system
+      tags:
+      - alters
+  /api/v1/systems/{id}/settings:
+    get:
+      parameters:
+      - description: system id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SettingsListResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: List settings by system
+      tags:
+      - settings
+  /api/v1/systems/{id}/tags:
+    get:
+      parameters:
+      - description: system id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.TagsListResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: List tags by system
+      tags:
+      - tags
+  /api/v1/systems/{id}/tags/analytics:
+    get:
+      parameters:
+      - description: system id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: RFC3339
+        in: query
+        name: from
+        type: string
+      - description: RFC3339
+        in: query
+        name: to
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.TagAnalyticsListResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Tags analytics
+      tags:
+      - analytics
+  /api/v1/tags:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Create tag
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateTagRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.TagResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create tag
+      tags:
+      - tags
+  /api/v1/tags/{id}:
+    delete:
+      parameters:
+      - description: tag id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Delete tag
+      tags:
+      - tags
+    get:
+      parameters:
+      - description: tag id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.TagResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get tag
+      tags:
+      - tags
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: tag id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update tag
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateTagRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.TagResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Update tag
+      tags:
+      - tags
+  /api/v1/users:
+    get:
+      parameters:
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.UsersListResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: List users
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Create user
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.UserResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create user
+      tags:
+      - users
+  /api/v1/users/{id}:
+    delete:
+      parameters:
+      - description: user id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Delete user
+      tags:
+      - users
+    get:
+      parameters:
+      - description: user id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.UserResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get user
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: user id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update user
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.UserResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Update user
+      tags:
+      - users
+  /api/v1/users/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Login
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.UserResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Login
+      tags:
+      - users
+swagger: "2.0"
